@@ -39,7 +39,6 @@
         class="group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-blue-500 transition shadow-lg flex flex-col"
       >
         <div class="relative h-48 bg-gradient-to-br from-blue-600 via-indigo-700 to-slate-900 flex items-center justify-center p-6 overflow-hidden">
-          <!-- Si luego subes una imagen, reemplaza este SVG por: <img src="web.png" alt="Web Data Personal" class="w-full h-full object-cover"> -->
           <svg class="w-24 h-24 text-white/95 group-hover:scale-105 transition-transform" viewBox="0 0 96 96" fill="none">
             <rect x="10" y="16" width="76" height="60" rx="8" stroke="currentColor" stroke-width="4" />
             <path d="M10 30H86" stroke="currentColor" stroke-width="4" />
@@ -57,7 +56,29 @@
         </div>
       </a>
 
-      <!-- 2. Discord -->
+      <!-- 2. Escaner DNI -->
+      <a
+        href="./escaner-dni.html"
+        class="group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-sky-400 transition shadow-lg flex flex-col"
+      >
+        <div class="relative h-48 bg-gradient-to-br from-sky-500 via-cyan-600 to-slate-900 flex items-center justify-center p-6 overflow-hidden">
+          <svg class="w-24 h-24 text-white/95 group-hover:scale-105 transition-transform" viewBox="0 0 96 96" fill="none">
+            <path d="M22 32V22a6 6 0 0 1 6-6h10M74 32V22a6 6 0 0 0-6-6H58M22 64v10a6 6 0 0 0 6 6h10M74 64v10a6 6 0 0 1-6 6H58" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+            <rect x="26" y="34" width="44" height="28" rx="4" stroke="currentColor" stroke-width="3.5" opacity="0.85" />
+            <path d="M33 41v14M39 41v14M44 41v14M51 41v14M57 41v14M63 41v14" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="M18 48h60" stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="p-5 flex items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold group-hover:text-sky-400 transition">Escaner DNI</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Cámara, búsqueda manual y base propia</p>
+          </div>
+          <span class="text-slate-400 group-hover:text-white group-hover:translate-x-1 transition text-xl">→</span>
+        </div>
+      </a>
+
+      <!-- 3. Discord -->
       <a
         href="https://discord.gg/vCAxxpqsP"
         target="_blank"
@@ -66,65 +87,4 @@
       >
         <div class="relative h-48 bg-gradient-to-br from-indigo-500 via-purple-600 to-slate-900 flex items-center justify-center p-6 overflow-hidden">
           <svg class="w-24 h-24 text-white/95 group-hover:scale-105 transition-transform" viewBox="0 0 96 96" fill="currentColor">
-            <path d="M76.5 25.5A64 64 0 0 0 60.6 20.5a44 44 0 0 0-2 4.1 59 59 0 0 0-21.2 0 44 44 0 0 0-2-4.1A64 64 0 0 0 19.5 25.5C9.4 40.6 6.7 55.3 8 69.8a64.5 64.5 0 0 0 19.5 9.9 48 48 0 0 0 4.2-6.8 41 41 0 0 1-6.6-3.2c.6-.4 1.1-.8 1.6-1.3a46 46 0 0 0 41.6 0c.5.5 1.1.9 1.6 1.3a41 41 0 0 1-6.6 3.2 48 48 0 0 0 4.2 6.8 64.5 64.5 0 0 0 19.5-9.9c1.5-16.8-2.6-31.4-10.2-44.3ZM35 60.9c-3.8 0-7-3.5-7-7.8s3.1-7.8 7-7.8 7.1 3.5 7 7.8-3.1 7.8-7 7.8Zm26 0c-3.8 0-7-3.5-7-7.8s3.1-7.8 7-7.8 7.1 3.5 7 7.8-3.1 7.8-7 7.8Z" />
-          </svg>
-        </div>
-        <div class="p-5 flex items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-bold group-hover:text-indigo-400 transition">Discord</h2>
-            <p class="text-xs text-slate-400 mt-0.5">Comunidad y soporte en vivo</p>
-          </div>
-          <span class="text-slate-400 group-hover:text-white group-hover:translate-x-1 transition text-xl">→</span>
-        </div>
-      </a>
-
-      <!-- 3. App en Play Store -->
-      <a
-        href="https://www.appcreator24.com/app4150356-na0lfc"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-emerald-400 transition shadow-lg flex flex-col"
-      >
-        <div class="relative h-48 bg-gradient-to-br from-emerald-500 via-teal-600 to-slate-900 flex items-center justify-center p-6 overflow-hidden">
-          <svg class="w-24 h-24 text-white/95 group-hover:scale-105 transition-transform" viewBox="0 0 96 96" fill="currentColor">
-            <path d="M22 16.5c-1.8 1-2.8 2.9-2.8 5.3v52.4c0 2.4 1 4.3 2.8 5.3l34.7-31.5L22 16.5Zm39.1 35.6L50 62.6l13.9 12.6 11.4-6.5c3.2-1.8 3.2-4.8 0-6.6l-14.2-10ZM50 33.4l11.1 10.5 14.2-8.1c3.2-1.8 3.2-4.8 0-6.6L63.9 22.7 50 33.4ZM26.6 14.2 55 40.3l6.5-5.8L29.7 13.7c-1.1-.6-2.2-.4-3.1.5Z" />
-          </svg>
-        </div>
-        <div class="p-5 flex items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-bold group-hover:text-emerald-400 transition">Nuestra App en Play Store</h2>
-            <p class="text-xs text-slate-400 mt-0.5">Descarga para Android</p>
-          </div>
-          <span class="text-slate-400 group-hover:text-white group-hover:translate-x-1 transition text-xl">→</span>
-        </div>
-      </a>
-
-      <!-- 4. App en iOS -->
-      <a
-        href="https://www.appsheet.com/newshortcut/f8bc247f-54f9-4ef1-b422-73007ead2c7f"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-slate-300 transition shadow-lg flex flex-col"
-      >
-        <div class="relative h-48 bg-gradient-to-br from-slate-700 via-zinc-800 to-slate-950 flex items-center justify-center p-6 overflow-hidden">
-          <svg class="w-24 h-24 text-white/95 group-hover:scale-105 transition-transform" viewBox="0 0 96 96" fill="currentColor">
-            <path d="M64.2 50.8c-.1-9.4 7.7-13.9 8-14.1-4.4-6.4-11.2-7.3-13.6-7.4-5.8-.6-11.4 3.4-14.3 3.4-3 0-7.6-3.3-12.5-3.2-6.4.1-12.3 3.7-15.6 9.5-6.7 11.6-1.7 28.8 4.8 38.2 3.2 4.6 7 9.7 12 9.5 4.8-.2 6.7-3.1 12.5-3.1 5.8 0 7.5 3.1 12.6 3 5.2-.1 8.5-4.7 11.6-9.3 3.7-5.4 5.2-10.6 5.3-10.9-.1-.1-10-3.8-10-18.5ZM54.4 22.3c2.6-3.2 4.4-7.6 3.9-12-3.8.2-8.4 2.5-11.1 5.7-2.4 2.8-4.5 7.3-3.9 11.6 4.2.3 8.5-2.1 11.1-5.3Z" />
-          </svg>
-        </div>
-        <div class="p-5 flex items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-bold group-hover:text-slate-200 transition">Nuestra App en iOS</h2>
-            <p class="text-xs text-slate-400 mt-0.5">Acceso directo vía AppSheet</p>
-          </div>
-          <span class="text-slate-400 group-hover:text-white group-hover:translate-x-1 transition text-xl">→</span>
-        </div>
-      </a>
-
-    </div>
-  </main>
-
-  <footer class="py-6 text-center text-xs text-slate-500 border-t border-slate-900">
-    &copy; 2026 Computines / G4S
-  </footer>
-</body>
-</html>
+            <path d="M76.5 25.5A64 64 0 0 0 60.6 20.5a44 44 0 0 0-2 4.1 59 59 0 0 0-21.2 0 44 44 0 0 0-2-4.1A64 64 0 0 0 19.5 25.5C9.4 40.6 6.7 55.3 8 69.8a64.5 64.5 0 0 0 19.5 9.9 48 48 0 0 0 4.2-6.8 41 41 0 0 1-6.6-3.2c.6-.4 1.1-.8 1.6-1.3a46 46 0 0 0 41.6 0c.5.5 1.1.9 1.6 1.3a41 41 0 0 1-6.6 3.2 48 48 0 0 0 4.2 6.8 64.5 64.5 0 0 0 19.5-9.9c1.5-16
