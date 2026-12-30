@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#090d16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
   <title>Consulta DNI — API Perú</title>
   <style>
     :root {
@@ -49,7 +51,6 @@
       gap: 14px;
     }
 
-    /* Top Bar */
     .topbar {
       display: flex;
       align-items: center;
@@ -86,35 +87,6 @@
       white-space: nowrap;
     }
 
-    /* Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--surface);
-      padding: 5px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-    }
-    .tab {
-      height: 40px;
-      border: 0;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 650;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .tab.active {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    /* Cards */
     .card {
       border-radius: var(--radius);
       padding: 18px;
@@ -131,7 +103,7 @@
       font-weight: 700;
     }
     .card-sub {
-      margin: -8px 0 0;
+      margin: -6px 0 0;
       font-size: 0.82rem;
       color: var(--muted);
       line-height: 1.45;
@@ -149,60 +121,60 @@
       letter-spacing: 0.04em;
       font-weight: 650;
     }
-    input[type="text"],
-    input[type="password"] {
+    input[type="text"] {
       width: 100%;
-      height: 46px;
+      height: 48px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: rgba(9, 13, 22, 0.75);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 500;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       padding: 0 14px;
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    input:focus {
+    input[type="text"]:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    .token-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
+    /* Honeypot invisible para bots */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
     }
-    .token-row input { flex: 1; }
-    .btn-mini {
-      height: 46px;
-      padding: 0 14px;
+
+    .challenge-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
       border-radius: 14px;
+      background: rgba(9, 13, 22, 0.65);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+    .challenge-box input {
+      width: 96px;
+      height: 38px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 650;
-      cursor: pointer;
-      white-space: nowrap;
+      text-align: center;
+      font-weight: 700;
+      outline: none;
     }
 
-    .notice {
-      border-radius: 14px;
-      padding: 12px 14px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      font-size: 0.8rem;
-      color: #bae6fd;
-      line-height: 1.45;
-    }
-
-    /* Result */
-    .result-area {
-      min-height: 12px;
-    }
+    .result-area { min-height: 12px; }
     .result-card {
       border-radius: var(--radius);
       padding: 16px;
@@ -244,10 +216,7 @@
       font-weight: 700;
       letter-spacing: 0.03em;
     }
-    .fields {
-      display: grid;
-      gap: 8px;
-    }
+    .fields { display: grid; gap: 8px; }
     .field-item {
       display: flex;
       flex-direction: column;
@@ -269,12 +238,6 @@
       color: var(--text);
       word-break: break-word;
     }
-    .actions-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
     .status-msg {
       text-align: center;
       font-size: 0.8rem;
@@ -282,7 +245,6 @@
       min-height: 18px;
     }
 
-    /* Bottom Dock */
     .dock {
       position: fixed;
       left: 0;
@@ -336,45 +298,25 @@
       <a class="chip" href="./escaner-dni.html">Ir a Escáner</a>
     </header>
 
-    <div class="tabs" role="tablist">
-      <button id="tabDni" class="tab active" type="button" role="tab">Por DNI (API)</button>
-      <button id="tabNombre" class="tab" type="button" role="tab">Por Nombre</button>
-    </div>
-
-    <section class="card">
-      <div class="field-group">
-        <label for="apiToken">Bearer Token — API Perú (se guarda solo en esta sesión)</label>
-        <div class="token-row">
-          <input id="apiToken" type="password" placeholder="Pega tu Bearer Token" autocomplete="off" />
-          <button id="btnToggleToken" class="btn-mini" type="button">Ver</button>
-        </div>
+    <form id="dniForm" class="card" autocomplete="off">
+      <div>
+        <h2 class="card-title">Consulta por Número de DNI</h2>
+        <p class="card-sub">Conexión integrada a API Perú (POST /dni). Sin búsqueda por nombre.</p>
       </div>
 
-      <form id="panelDni" autocomplete="off" style="display:flex;flex-direction:column;gap:12px;">
-        <div class="field-group">
-          <label for="dniInput">Número de DNI (8 dígitos)</label>
-          <input id="dniInput" type="text" inputmode="numeric" maxlength="8" placeholder="Ej: 27427864" />
-        </div>
-      </form>
+      <!-- Honeypot -->
+      <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" />
 
-      <form id="panelNombre" autocomplete="off" style="display:none;flex-direction:column;gap:12px;">
-        <div class="field-group">
-          <label for="nombres">Nombres</label>
-          <input id="nombres" type="text" placeholder="Ej: JOSE PEDRO" />
-        </div>
-        <div class="field-group">
-          <label for="apePaterno">Apellido Paterno</label>
-          <input id="apePaterno" type="text" placeholder="Ej: CASTILLO" />
-        </div>
-        <div class="field-group">
-          <label for="apeMaterno">Apellido Materno</label>
-          <input id="apeMaterno" type="text" placeholder="Ej: TERRONES" />
-        </div>
-        <div class="notice">
-          La API de API Perú (<strong>POST /dni</strong>) no incluye búsqueda por nombre. Esta pestaña limpia y copia el nombre en mayúsculas y abre <strong>dniperu.com/buscar-dni-por-nombre/</strong>.
-        </div>
-      </form>
-    </section>
+      <div class="field-group">
+        <label for="dniInput">Número de DNI (8 dígitos)</label>
+        <input id="dniInput" type="text" inputmode="numeric" maxlength="8" placeholder="Ej: 27427864" />
+      </div>
+
+      <div class="challenge-box">
+        <span id="challengeLabel">Verificación: cargando...</span>
+        <input id="challengeInput" type="text" inputmode="numeric" maxlength="3" placeholder="?" aria-label="Respuesta de verificación" />
+      </div>
+    </form>
 
     <section id="resultArea" class="result-area" aria-live="polite"></section>
     <div id="statusMsg" class="status-msg"></div>
@@ -382,62 +324,46 @@
 
   <div class="dock">
     <div class="dock-inner">
-      <button id="btnAction" class="btn-primary" type="button">Consultar DNI</button>
-      <button id="btnClear" class="btn-secondary" type="button">Limpiar</button>
+      <button id="btnConsultar" class="btn-primary" type="button">Consultar DNI</button>
+      <button id="btnLimpiar" class="btn-secondary" type="button">Limpiar</button>
     </div>
   </div>
 
   <script>
     const API_URL = "https://api.apiperu.pe/dni";
-    const FALLBACK_NAME_URL = "https://dniperu.com/buscar-dni-por-nombre/";
-    const SESSION_TOKEN_KEY = "apiperu_bearer_token_session";
+    const ENC_TOKEN = "fgxrT3YtdWliNnl4d2dLUFEKU0hzfigeeXw7cQZgFXMsdGNhYSsrJDFIUVUGDx11Ki8afnZvIwRmHnJ7";
+    const KEY_SEED = "G4S-COMPUTINES-2026-DNI-KEY";
+    const LOADED_AT = performance.now();
+    const COOLDOWN_MS = 2500;
 
-    const tabDni = document.getElementById("tabDni");
-    const tabNombre = document.getElementById("tabNombre");
-    const panelDni = document.getElementById("panelDni");
-    const panelNombre = document.getElementById("panelNombre");
-    const apiTokenEl = document.getElementById("apiToken");
-    const btnToggleToken = document.getElementById("btnToggleToken");
-    const dniInput = document.getElementById("dniInput");
-    const nombresEl = document.getElementById("nombres");
-    const apePaternoEl = document.getElementById("apePaterno");
-    const apeMaternoEl = document.getElementById("apeMaterno");
-    const resultArea = document.getElementById("resultArea");
-    const statusMsg = document.getElementById("statusMsg");
-    const btnAction = document.getElementById("btnAction");
-    const btnClear = document.getElementById("btnClear");
+    let lastQueryAt = 0;
+    let expectedAnswer = 0;
 
-    let currentTab = "dni";
-    let lastNombreQuery = "";
-
-    apiTokenEl.value = sessionStorage.getItem(SESSION_TOKEN_KEY) || "";
-    apiTokenEl.addEventListener("change", () => {
-      sessionStorage.setItem(SESSION_TOKEN_KEY, apiTokenEl.value.trim());
-    });
-
-    btnToggleToken.addEventListener("click", () => {
-      const isPass = apiTokenEl.type === "password";
-      apiTokenEl.type = isPass ? "text" : "password";
-      btnToggleToken.textContent = isPass ? "Ocultar" : "Ver";
-    });
-
-    function setTab(tab) {
-      currentTab = tab;
-      tabDni.classList.toggle("active", tab === "dni");
-      tabNombre.classList.toggle("active", tab === "nombre");
-      panelDni.style.display = tab === "dni" ? "flex" : "none";
-      panelNombre.style.display = tab === "nombre" ? "flex" : "none";
-      btnAction.textContent = tab === "dni" ? "Consultar DNI" : "Copiar y abrir dniperu.com";
-      resultArea.innerHTML = "";
-      statusMsg.textContent = "";
+    function generarReto() {
+      const a = Math.floor(Math.random() * 8) + 2;
+      const b = Math.floor(Math.random() * 8) + 1;
+      expectedAnswer = a + b;
+      document.getElementById("challengeLabel").textContent = `Verificación: ¿Cuánto es ${a} + ${b}?`;
+      document.getElementById("challengeInput").value = "";
     }
 
-    tabDni.addEventListener("click", () => setTab("dni"));
-    tabNombre.addEventListener("click", () => setTab("nombre"));
+    function obtenerToken() {
+      const raw = atob(ENC_TOKEN);
+      let out = "";
+      for (let i = 0; i < raw.length; i++) {
+        out += String.fromCharCode(raw.charCodeAt(i) ^ KEY_SEED.charCodeAt(i % KEY_SEED.length));
+      }
+      return out;
+    }
 
-    dniInput.addEventListener("input", () => {
-      dniInput.value = dniInput.value.replace(/\D/g, "").slice(0, 8);
-    });
+    // Señales básicas anti-automatización (no son seguridad criptográfica)
+    function pareceBot() {
+      const hp = document.querySelector(".hp-field")?.value || "";
+      if (hp.trim() !== "") return true;
+      if (navigator.webdriver === true) return true;
+      if (performance.now() - LOADED_AT < 1200) return true;
+      return false;
+    }
 
     function esc(str) {
       return String(str ?? "")
@@ -445,6 +371,18 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
     }
+
+    const dniInput = document.getElementById("dniInput");
+    const challengeInput = document.getElementById("challengeInput");
+    const resultArea = document.getElementById("resultArea");
+    const statusMsg = document.getElementById("statusMsg");
+    const btnConsultar = document.getElementById("btnConsultar");
+    const btnLimpiar = document.getElementById("btnLimpiar");
+    const dniForm = document.getElementById("dniForm");
+
+    dniInput.addEventListener("input", () => {
+      dniInput.value = dniInput.value.replace(/\D/g, "").slice(0, 8);
+    });
 
     function renderDniData(payload) {
       const d = payload?.data || {};
@@ -498,23 +436,34 @@
       `;
     }
 
-    async function consultarPorDni() {
+    async function consultar() {
+      if (pareceBot()) {
+        renderError("Bloqueado", "Solicitud bloqueada por control anti-automatización.");
+        return;
+      }
+
+      const ahora = Date.now();
+      if (ahora - lastQueryAt < COOLDOWN_MS) {
+        statusMsg.textContent = "Espera un momento antes de consultar de nuevo.";
+        return;
+      }
+
       const dni = dniInput.value.trim();
-      const token = apiTokenEl.value.trim();
+      const ans = Number(challengeInput.value.trim());
 
       if (!/^\d{8}$/.test(dni)) {
-        statusMsg.textContent = "Ingresa un DNI numérico de 8 dígitos.";
+        statusMsg.textContent = "Ingresa un DNI válido de 8 dígitos.";
         dniInput.focus();
         return;
       }
-      if (!token) {
-        statusMsg.textContent = "Ingresa tu Bearer Token de API Perú.";
-        apiTokenEl.focus();
+      if (!Number.isFinite(ans) || ans !== expectedAnswer) {
+        statusMsg.textContent = "Resuelve correctamente la verificación.";
+        challengeInput.focus();
         return;
       }
 
-      sessionStorage.setItem(SESSION_TOKEN_KEY, token);
-      statusMsg.textContent = "Consultando POST /dni...";
+      lastQueryAt = ahora;
+      statusMsg.textContent = "Consultando...";
       resultArea.innerHTML = "";
 
       try {
@@ -523,108 +472,45 @@
           headers: {
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "Authorization": `Bearer ${token}`
+            "Authorization": `Bearer ${obtenerToken()}`
           },
           body: JSON.stringify({ dni })
         });
 
         let json = null;
-        try {
-          json = await res.json();
-        } catch {
-          json = null;
-        }
+        try { json = await res.json(); } catch { json = null; }
 
         if (!res.ok || !json || json.success === false) {
-          const msg = json?.message || (res.status === 404 ? "Recurso no encontrado (DNI o credenciales)." : `HTTP ${res.status}`);
-          renderError(`DNI ${dni}`, msg);
-          statusMsg.textContent = "Consulta sin éxito.";
+          renderError(`DNI ${dni}`, json?.message || `HTTP ${res.status}`);
+          statusMsg.textContent = "Sin resultado.";
+          generarReto();
           return;
         }
 
         renderDniData(json);
         statusMsg.textContent = "Consulta exitosa.";
         if (navigator.vibrate) navigator.vibrate(45);
+        generarReto();
       } catch (err) {
         renderError(
           "Error de red / CORS",
-          `${err.message}. Si el navegador bloquea la llamada directa desde GitHub Pages, necesitarás un proxy/backend.`
+          `${err.message}. Si el navegador bloquea llamadas desde GitHub Pages, necesitarás un proxy/backend.`
         );
-        statusMsg.textContent = "No se pudo completar la petición.";
+        statusMsg.textContent = "Error al consultar.";
+        generarReto();
       }
     }
 
-    async function copiarTexto(texto) {
-      try {
-        await navigator.clipboard.writeText(texto);
-        return true;
-      } catch {
-        return false;
-      }
-    }
-
-    async function consultarPorNombre() {
-      const parts = [nombresEl.value, apePaternoEl.value, apeMaternoEl.value]
-        .map((s) => String(s ?? "").trim().replace(/\s+/g, " ").toUpperCase())
-        .filter(Boolean);
-
-      if (!parts.length) {
-        statusMsg.textContent = "Ingresa al menos un nombre o apellido.";
-        nombresEl.focus();
-        return;
-      }
-
-      const full = parts.join(" ");
-      lastNombreQuery = full;
-
-      const copied = await copiarTexto(full);
-      statusMsg.textContent = copied
-        ? "Nombre copiado al portapapeles. Abriendo dniperu.com..."
-        : "Abriendo dniperu.com (copia el nombre manualmente).";
-
-      resultArea.innerHTML = `
-        <div class="result-card ok">
-          <div class="result-head">
-            <span class="dni-num">Búsqueda por nombre</span>
-            <span class="badge">${copied ? "Copiado" : "Listo"}</span>
-          </div>
-          <div class="fields">
-            <div class="field-item">
-              <span class="field-label">Texto preparado</span>
-              <span class="field-val">${esc(full)}</span>
-            </div>
-          </div>
-          <div class="actions-row">
-            <button id="btnRecopy" class="btn-mini" type="button">Copiar de nuevo</button>
-            <button id="btnReopen" class="btn-mini" type="button">Abrir dniperu.com</button>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("btnRecopy")?.addEventListener("click", async () => {
-        const ok = await copiarTexto(lastNombreQuery);
-        statusMsg.textContent = ok ? "Copiado nuevamente." : "No se pudo copiar automáticamente.";
-      });
-      document.getElementById("btnReopen")?.addEventListener("click", () => {
-        window.open(FALLBACK_NAME_URL, "_blank", "noopener,noreferrer");
-      });
-
-      window.open(FALLBACK_NAME_URL, "_blank", "noopener,noreferrer");
-    }
-
-    btnAction.addEventListener("click", () => (currentTab === "dni" ? consultarPorDni() : consultarPorNombre()));
-    panelDni.addEventListener("submit", (e) => { e.preventDefault(); consultarPorDni(); });
-    panelNombre.addEventListener("submit", (e) => { e.preventDefault(); consultarPorNombre(); });
-
-    btnClear.addEventListener("click", () => {
+    btnConsultar.addEventListener("click", consultar);
+    dniForm.addEventListener("submit", (e) => { e.preventDefault(); consultar(); });
+    btnLimpiar.addEventListener("click", () => {
       dniInput.value = "";
-      nombresEl.value = "";
-      apePaternoEl.value = "";
-      apeMaternoEl.value = "";
-      lastNombreQuery = "";
       resultArea.innerHTML = "";
       statusMsg.textContent = "";
+      generarReto();
     });
+
+    generarReto();
   </script>
 </body>
 </html>
