@@ -1,3 +1,6 @@
+Listo, agregué la tarjeta de **Buscar DNI** apuntando a `[https://asistentedecomputog4s.github.io/consuldni.html](https://asistentedecomputog4s.github.io/consuldni.html)` y quité el `sm:col-span-2` de la última tarjeta para que las 6 tarjetas queden bien simétricas en una grilla de 2 columnas.
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -78,7 +81,31 @@
         </div>
       </a>
 
-      <!-- 3. Discord -->
+      <!-- 3. Buscar DNI -->
+      <a
+        href="https://asistentedecomputog4s.github.io/consuldni.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-400 transition shadow-lg flex flex-col"
+      >
+        <div class="relative h-48 bg-gradient-to-br from-amber-500 via-orange-600 to-slate-900 flex items-center justify-center p-6 overflow-hidden">
+          <svg class="w-24 h-24 text-white/95 group-hover:scale-105 transition-transform" viewBox="0 0 96 96" fill="none">
+            <circle cx="42" cy="42" r="22" stroke="currentColor" stroke-width="5" />
+            <path d="M59 59L78 78" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+            <circle cx="42" cy="37" r="6" stroke="currentColor" stroke-width="3.5" />
+            <path d="M31 52c2.2-5 6.2-7 11-7s8.8 2 11 7" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="p-5 flex items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold group-hover:text-amber-400 transition">Buscar DNI</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Consulta rápida de datos por número</p>
+          </div>
+          <span class="text-slate-400 group-hover:text-white group-hover:translate-x-1 transition text-xl">→</span>
+        </div>
+      </a>
+
+      <!-- 4. Discord -->
       <a
         href="https://discord.gg/vCAxxpqsP"
         target="_blank"
@@ -99,7 +126,7 @@
         </div>
       </a>
 
-      <!-- 4. App en Play Store -->
+      <!-- 5. App en Play Store -->
       <a
         href="https://www.appcreator24.com/app4150356-na0lfc"
         target="_blank"
@@ -120,12 +147,12 @@
         </div>
       </a>
 
-      <!-- 5. App en iOS -->
+      <!-- 6. App en iOS -->
       <a
         href="https://www.appsheet.com/newshortcut/f8bc247f-54f9-4ef1-b422-73007ead2c7f"
         target="_blank"
         rel="noopener noreferrer"
-        class="group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-slate-300 transition shadow-lg flex flex-col sm:col-span-2"
+        class="group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-slate-300 transition shadow-lg flex flex-col"
       >
         <div class="relative h-48 bg-gradient-to-br from-slate-700 via-zinc-800 to-slate-950 flex items-center justify-center p-6 overflow-hidden">
           <svg class="w-24 h-24 text-white/95 group-hover:scale-105 transition-transform" viewBox="0 0 96 96" fill="currentColor">
@@ -149,3 +176,5 @@
   </footer>
 </body>
 </html>
+
+```
